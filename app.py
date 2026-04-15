@@ -3,12 +3,12 @@ import mysql.connector
 
 app = Flask(__name__)
 
-# Database configuration
+# ✅ Database configuration (UPDATED)
 db_config = {
-    'host': 'db',
-    'user': 'root',
-    'password': 'password',
-    'database': 'studentsdb'
+    'host': 'localhost',          # MySQL running on same EC2
+    'user': 'flaskuser',
+    'password': 'Pass@1234',       # YOUR MySQL password
+    'database': 'student_db'
 }
 
 # Home page: Registration form
@@ -22,22 +22,26 @@ def register():
         address = request.form['address']
         contact = request.form['contact']
 
+        # Connect to MySQL
         conn = mysql.connector.connect(**db_config)
         cursor = conn.cursor()
 
-        query = '''
+        query = """
         INSERT INTO students (name, email, phone, course, address, contact)
         VALUES (%s, %s, %s, %s, %s, %s)
-        '''
+        """
         values = (name, email, phone, course, address, contact)
 
         cursor.execute(query, values)
         conn.commit()
+
         cursor.close()
         conn.close()
 
-        return 'Student Registered Successfully!'
+        return "Student Registered Successfully!"
+
     return render_template('register.html')
 
+
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000)
+    app.run(host='0.0.0.0', port=5000, debug=True)

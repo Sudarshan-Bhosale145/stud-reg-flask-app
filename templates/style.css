@@ -1,0 +1,11 @@
+body {
+    font-family: Arial;
+    background: #f2f2f2;
+    padding: 30px;
+}
+
+input, textarea {
+    margin: 5px;
+    padding: 8px;
+    width: 300px;
+}
